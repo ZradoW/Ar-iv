@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A. Arşiv & Analiz Motoru</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Merriweather:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-konteyner">
+            <div class="logo">M.A. ARŞİV</div>
+            <nav class="nav-linkler">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="premium-arsiv-alan">
+        <div id="dinamik-icerik" class="premium-konteyner">
+            </div>
+    </main>
+
+    <footer class="premium-footer-nav">
+        <div id="sayfalama-alani" class="premium-sayfalama-bar"></div>
+    </footer>
+
+    <script src="veri.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let mevcutSayfa = parseInt(urlParams.get('p')) || 1;
+
+            const toplamSayfaSayisi = Object.keys(blogVerisi).length;
+
+            if (mevcutSayfa < 1) mevcutSayfa = 1;
+            if (mevcutSayfa > toplamSayfaSayisi && toplamSayfaSayisi > 0) {
+                mevcutSayfa = toplamSayfaSayisi;
+            }
+
+            const icerikAlani = document.getElementById('dinamik-icerik');
+            const sayfaVerisi = blogVerisi[mevcutSayfa];
+
+            if (sayfaVerisi) {
+                if (sayfaVerisi.tip === "profil") {
+                    icerikAlani.innerHTML = `
+                        <section class="ust-sahsi-profil">
+                            <img src="${sayfaVerisi.fotograf}" alt="${sayfaVerisi.isim}" class="profil-monogram" onerror="this.src='https://via.placeholder.com/150/121212/C5A059?text=MA'">
+                            <h1>${sayfaVerisi.isim}</h1>
+                            <div class="profil-alt-unvan">${sayfaVerisi.unvan}</div>
+                            <p class="profil-motto-metin">${sayfaVerisi.aciklama}</p>
+                        </section>
+                    `;
+                } else if (sayfaVerisi.tip === "biyografi") {
+                    icerikAlani.innerHTML = `
+                        <div class="biyografi-master-grid">
+                            <aside class="premium-sol-kart">
+                                <img src="${sayfaVerisi.fotograf}" alt="${sayfaVerisi.isim}" class="premium-kisi-gorsel" onerror="this.src='https://via.placeholder.com/300x400/121212/C5A059?text=Arsiv'">
+                                <div class="kisi-kunye-kart">
+                                    <h3 class="kisi-kunye-isim">${sayfaVerisi.isim}</h3>
+                                    <p class="kisi-kunye-tarih">${sayfaVerisi.dogumOlum}</p>
+                                </div>
+                            </aside>
+                            <article class="premium-sag-makale">
+                                <h2>${sayfaVerisi.isim}</h2>
+                                <div class="kisi-akademik-unvan">${sayfaVerisi.unvan}</div>
+                                <div class="kisi-makale-metni">${sayfaVerisi.icerik}</div>
+                            </article>
+                        </div>
+                    `;
+                }
+            }
+
+            // Sayfalama Çubuğu Algoritması
+            const sayfalamaAlani = document.getElementById('sayfalama-alani');
+            let paginationHTML = '';
+
+            if (toplamSayfaSayisi <= 1) {
+                sayfalamaAlani.style.display = 'none';
+                return;
+            }
+
+            if (mevcutSayfa > 1) {
+                paginationHTML += `<a href="?p=${mevcutSayfa - 1}">« Önceki</a>`;
+            }
+
+            for (let i = 1; i <= toplamSayfaSayisi; i++) {
+                if (i === 1 || i === toplamSayfaSayisi || (i >= mevcutSayfa - 1 && i <= mevcutSayfa + 1)) {
+                    if (i === mevcutSayfa) {
+                        paginationHTML += `<span class="current">${i}</span>`;
+                    } else {
+                        paginationHTML += `<a href="?p=${i}">${i}</a>`;
+                    }
+                } else if (i === mevcutSayfa - 2 || i === mevcutSayfa + 2) {
+                    paginationHTML += `<span class="dots">...</span>`;
+                }
+            }
+
+            if (mevcutSayfa < toplamSayfaSayisi) {
+                paginationHTML += `<a href="?p=${mevcutSayfa + 1}">Sonraki »</a>`;
+            }
+
+            sayfalamaAlani.innerHTML = paginationHTML;
+        });
+    </script>
+</body>
+</html>

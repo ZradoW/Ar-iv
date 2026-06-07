@@ -1,0 +1,233 @@
+:root {
+    --bg-karanlik: #0A0A0A;
+    --panel-gri: #121212;
+    --yazi-ana: #E2E8F0;
+    --yazi-alt: #94A3B8;
+    --altin-mat: #C5A059;
+    --iz-kenar: #262626;
+}
+
+body {
+    background-color: var(--bg-karanlik);
+    color: var(--yazi-ana);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Üst Bar / Menü */
+.site-header {
+    background-color: var(--panel-gri);
+    border-bottom: 1px solid var(--iz-kenar);
+    padding: 20px 0;
+}
+
+.header-konteyner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.logo {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    color: var(--altin-mat);
+    letter-spacing: 2px;
+    font-size: 1.3rem;
+}
+
+.nav-linkler a {
+    color: var(--yazi-alt);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-linkler a:hover {
+    color: var(--altin-mat);
+}
+
+/* 💻 BİLGİSAYAR VE MASAÜSTÜ DÜZENİ */
+.premium-arsiv-alan {
+    min-height: 75vh;
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.premium-konteyner {
+    width: 100%;
+    max-width: 1240px;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+/* Sayfa 1: Profil Vitrini */
+.ust-sahsi-profil {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profil-monogram {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--altin-mat);
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+
+.ust-sahsi-profil h1 {
+    font-family: 'Merriweather', serif;
+    color: var(--altin-mat);
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.profil-alt-unvan {
+    color: var(--yazi-alt);
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.profil-motto-metin {
+    line-height: 1.9;
+    color: #CBD5E1;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+/* Sayfa 2 ve Sonrası: İki Sütunlu Biyografi Düzeni */
+.biyografi-master-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.premium-sol-kart {
+    background-color: var(--panel-gri);
+    border: 1px solid var(--iz-kenar);
+    padding: 35px;
+    text-align: center;
+    border-radius: 3px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    border-top: 4px solid var(--altin-mat);
+}
+
+.premium-kisi-gorsel {
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: cover;
+    border-radius: 2px;
+    filter: grayscale(100%);
+    border-bottom: 1px solid var(--iz-kenar);
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    transition: filter 0.4s ease-in-out;
+}
+
+.premium-sol-kart:hover .premium-kisi-gorsel {
+    filter: grayscale(20%);
+}
+
+.kisi-kunye-isim {
+    margin: 0 0 8px 0;
+    color: var(--altin-mat);
+    font-family: 'Merriweather', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.kisi-kunye-tarih {
+    color: var(--yazi-alt);
+    font-size: 0.95rem;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.premium-sag-makale h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 3.2rem;
+    color: var(--altin-mat);
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.kisi-akademik-unvan {
+    color: var(--yazi-alt);
+    font-size: 1.25rem;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.kisi-makale-metni {
+    line-height: 1.95;
+    font-size: 1.15rem;
+    color: #E2E8F0;
+    text-align: justify;
+}
+
+/* Sayfalama Alt Bar */
+.premium-footer-nav {
+    padding: 40px 0;
+    border-top: 1px solid var(--iz-kenar);
+    width: 100%;
+}
+
+.premium-sayfalama-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.premium-sayfalama-bar a, .premium-sayfalama-bar span {
+    padding: 12px 20px;
+    border: 1px solid var(--iz-kenar);
+    color: var(--yazi-alt);
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 2px;
+    transition: all 0.2s ease-in-out;
+}
+
+.premium-sayfalama-bar a:hover, .premium-sayfalama-bar .current {
+    background-color: var(--altin-mat);
+    color: #0A0A0A !important;
+    border-color: var(--altin-mat);
+    font-weight: 600;
+}
+
+.premium-sayfalama-bar .dots {
+    border: none;
+    background: none;
+    color: #444;
+}
+
+/* 📱 TELEFON EKRAKNLARI İÇİN SİHİRLİ DOKUNUŞ (RESPONSIVE) */
+@media (max-width: 991px) {
+    .header-konteyner { padding: 0 20px; }
+    .premium-arsiv-alan { padding: 30px 0; }
+    .premium-konteyner { padding: 0 20px; }
+    .ust-sahsi-profil h1 { font-size: 2.2rem; }
+    .profil-monogram { width: 120px; height: 120px; }
+    .biyografi-master-grid { grid-template-columns: 1fr; gap: 35px; }
+    .premium-sol-kart { padding: 25px; max-width: 450px; margin: 0 auto; }
+    .premium-kisi-gorsel { max-height: 350px; }
+    .premium-sag-makale h2 { font-size: 2.2rem; text-align: center; margin-top: 15px; }
+    .kisi-akademik-unvan { text-align: center; margin-bottom: 25px; font-size: 1.1rem; }
+    .kisi-makale-metni { font-size: 1.05rem; line-height: 1.8; }
+    .premium-sayfalama-bar a, .premium-sayfalama-bar span { padding: 10px 15px; font-size: 0.9rem; }
+}
